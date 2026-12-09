@@ -963,7 +963,7 @@ $k_{dc} = 0{,}05$~mg/(L$\cdot$\%), que queda entre los escalones de M2 y
 los de M3 (Figura~\ref{fig:ident_validacion}), y $\tau = 20$~min, cerca de la
 mediana de los escalones. Con ellos, el controlador usa
 $\bo = k_{dc}/\tau = 0{,}15$~mg/(L$\cdot$h$\cdot$\%), es decir,
-$4{,}17\times10^{-5}$~mg/(L$\cdot$s$\cdot$\%) y este valor corresponde con la mediana de M3; aunque es más grande que la mediana de M2, más adelante se evidencia que es mejor sobreestimar el valor de $b_0$ que subestimarlo. Para revisar la robustez, la
+$4{,}17\times10^{-5}$~mg/(L$\cdot$s$\cdot$\%) y este valor corresponde con la mediana de M3; aunque es más grande que la mediana de M2, más adelante se evidencia que conviene que el $b_0$ del controlador no quede por debajo del de la planta. Para revisar la robustez, la
 ganancia se varía a través de $b_0$: el barrido del $b_0$ del controlador de la
 Sección~\ref{subsec:caso_variacion}, de $1/6$ a $6$ veces el de diseño, abarca el rango
 intercuartílico de $b_0$ de los dos módulos (Tabla~\ref{tab:ident_arx}), que va de $0{,}22$ a $1{,}5$

@@ -1243,7 +1243,7 @@ siempre la planta nominal ideal, sin retardo.
   \caption[Escalón de consigna con variación de la planta y de $b_0$]{Escalón de consigna
     de $2{,}0$ a $2{,}2$~mg/L con el controlador nominal y variación de (a) la
     ganancia $K_{dc}$, (b) la constante de tiempo $\tau$ y (c) el retardo
-    $\theta$ de la planta, y (d) desajuste del $b_0$ del controlador, sin
+    $\theta$ de la planta, y (d) el $b_0$ de la planta distinto del $b_0$ del controlador, sin
     saturación del actuador. En negro, la planta nominal ideal, con $M_p$ en
     \% del escalón y $t_s$ medido con banda de $2~\%$ del escalón, aproximadamente $4\cdot\tau$.}
   \label{fig:adrc_variacion}
@@ -1259,18 +1259,18 @@ sobreimpulso crece un poco. El retardo es lo que más afecta: con $50$~s el pico
 pasa de $2{,}22$ a $2{,}29$~mg/L, con una oscilación que se amortigua, coherente
 con el margen de fase que deja el retardo (Sección~\ref{subsec:caso_margenes}).
 
-El panel (d) repite el escalón con la planta nominal ideal y el $b_0$ del
-controlador dividido y multiplicado por $2$, $4$ y $6$, sin cambiar los anchos de
-banda. Lo que cuenta es la proporción entre el $b_0$ del controlador y el de la
-planta: subestimarlo equivale a una planta con más ganancia, y sobreestimarlo, a
-una con menos. Por eso la variación de la ganancia se discute con este barrido, que
-abarca el rango intercuartílico de $b_0$ de los dos módulos (Tabla~\ref{tab:ident_arx}). Con $b_0$ subestimado el controlador es más agresivo (con $b_0/6$
-el OD llega a $2{,}27$~mg/L y $u$ oscila con fuerza); con $b_0$ sobreestimado es
-más suave, pero más lento (con $6\,b_0$ tarda unos $40$~min en asentarse, frente a
-$16$~min del nominal). El límite lo da el margen de ganancia (Sección~\ref{subsec:caso_margenes}): sin retardo el lazo es estable
-para cualquier $b_{0,\mathrm{planta}}/b_0$, y con $\theta = 50$~s se vuelve inestable cuando $b_0$ queda por debajo de
-$b_{0,\mathrm{planta}}/2{,}12$. Por eso conviene que, si hay duda, $b_0$ quede algo
-por encima del de la planta: el lazo pierde velocidad, pero no robustez.
+El panel (d) deja fijo el controlador, con el $b_0$ de diseño, y cambia el de la planta,
+$b_{0,\mathrm{planta}}$, de $b_0/6$ a $6\,b_0$, un barrido que abarca el rango intercuartílico de
+$b_0$ de los dos módulos (Tabla~\ref{tab:ident_arx}). Cuando la planta tiene más ganancia de la
+que supone el controlador ($b_{0,\mathrm{planta}} > b_0$), el lazo es más agresivo (con $6\,b_0$ el OD
+llega a $2{,}27$~mg/L y oscila antes de asentarse); cuando tiene menos ($b_{0,\mathrm{planta}} < b_0$), es
+más suave, pero más lento (con $b_0/6$ tarda unos $40$~min en asentarse, frente a $16$~min del
+nominal). El límite lo da el margen de ganancia (Sección~\ref{subsec:caso_margenes}), y es de un solo lado:
+sin retardo el lazo es estable para cualquier $b_{0,\mathrm{planta}}$, y con $\theta = 50$~s se vuelve
+inestable cuando $b_{0,\mathrm{planta}}$ supera $2{,}12\,b_0$, mientras que si es menor que $b_0$ nunca
+pierde la estabilidad; como el panel (d) es sin retardo, ese límite no aparece en él. Por eso
+conviene que, si hay duda, el $b_0$ del controlador no quede por debajo del de la planta: el lazo
+pierde velocidad, pero no robustez.
 
 %--------------------------------------------------------------------
 \subsection{Efecto de los anchos de banda}

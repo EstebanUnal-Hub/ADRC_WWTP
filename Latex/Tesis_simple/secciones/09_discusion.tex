@@ -215,9 +215,10 @@ Los resultados se traducen en cinco recomendaciones concretas:
   siempre cerca del punto de operación, y tratar de llegar a él posteriormente con
   algún método que acondicione la referencia.
 
-  \item \textbf{Dejar $\bo$ por encima del de la planta si hay duda.} Con $b_0$ sobreestimado la
-  respuesta es más lenta, pero se conserva la robustez. Con $b_0$ subestimado el controlador es más
-  agresivo y con retardo el lazo se acerca al límite de inestabilidad (Figuras~\ref{fig:adrc_variacion}(d)
+  \item \textbf{Si hay duda, no dejar el $\bo$ del controlador por debajo del de la planta.} Si la
+  planta tiene menos ganancia de la supuesta ($b_{0,\mathrm{planta}} < b_0$), la respuesta es más lenta, pero se conserva la
+  robustez; si tiene más ($b_{0,\mathrm{planta}} > b_0$), el controlador es más agresivo y, con $\theta = 50$~s, el lazo se
+  vuelve inestable cuando $b_{0,\mathrm{planta}}$ supera $2{,}12\,b_0$ (Figuras~\ref{fig:adrc_variacion}(d)
   y~\ref{fig:adrc_margenes_retardo}).
 
   \item \textbf{Elegir $\wo$ con la densidad espectral de la perturbación y el ruido de la sonda.} Se elige como
